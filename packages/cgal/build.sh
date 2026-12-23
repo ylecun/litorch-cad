@@ -34,18 +34,17 @@ fi
 
 DEST="${PKG_DIR}/.opt/cgal"
 CGAL_PREFIX=""
-for d in "$DEST" /opt/homebrew /usr/local /usr; do
+for d in "$DEST" "${LITORCH_ROOT}/.opt/cgal" /opt/homebrew /usr/local /usr; do
     [ -f "$d/include/CGAL/version.h" ] && CGAL_PREFIX="$d" && break
 done
 if [ -z "$CGAL_PREFIX" ]; then
-    if command -v conda >/dev/null 2>&1; then
-        echo "[cgal] Installing CGAL + Eigen via conda-forge into $DEST..."
-        conda create -y -p "$DEST" -c conda-forge --override-channels cgal-cpp eigen
-        CGAL_PREFIX="$DEST"
-    else
-        echo "Error: CGAL headers not found. Run './lipip install cgal --sys-deps' or install libcgal-dev libeigen3-dev libgmp-dev libmpfr-dev." >&2
-        exit 1
-    fi
+    echo "Error: CGAL headers not found." >&2
+    echo "Install them with './lipip install cgal --sys-deps', or directly via your OS package manager:" >&2
+    echo "  Ubuntu/Debian: sudo apt-get install -y libcgal-dev libeigen3-dev libgmp-dev libmpfr-dev" >&2
+    echo "  macOS:         brew install cgal eigen gmp mpfr" >&2
+    echo "  Fedora:        sudo dnf install -y CGAL-devel eigen3-devel gmp-devel mpfr-devel" >&2
+    echo "  Arch Linux:    sudo pacman -S --needed cgal eigen gmp mpfr" >&2
+    exit 1
 fi
 CGAL_INC=""
 CGAL_LD=""

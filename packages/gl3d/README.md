@@ -6,6 +6,18 @@ Because `Scene3D` inherits from `Widget` (`packages/gui`), it embeds natively in
 
 ---
 
+## Installation
+
+```bash
+./lipip install gl3d --sys-deps
+# Or install the entire litorch-cad bundle:
+./lipip install gh:ylecun/litorch-cad --sys-deps
+```
+
+**Dependencies:** `gui` · **System Requirements:** Qt 6 OpenGL Widgets & OpenGL headers.
+
+---
+
 ## Building & Loading
 
 `build/liblitorch_gl3d.so` is built automatically by `make` when Qt 6 OpenGL Widgets headers are installed (or explicitly via `make gl3d`):
@@ -142,7 +154,6 @@ All return `[4, 4]` `float32` PyTorch tensors compatible with `(scene 'set-matri
 
 Launches a Qt 6 + OpenGL 3.3 Core studio animating a real-time PyTorch two-source wave-interference heightfield alongside a textured rotating cube, specular sphere, tilting torus, and orbiting 3D point cloud, with live sliders for frequency, amplitude, orbit speed, colormap selection, wireframe toggle, and PNG snapshots.
 
-<!-- doc-nav -->
 ---
 
-← Previous: [Qt 6 OOP GUI Toolkit](gui.md) · [Documentation Index](README.md) · Next: [OpenCSG Solid Modeling](opencsg.md) →
+← Back to [litorch-cad README](../../README.md)

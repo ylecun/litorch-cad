@@ -13,5 +13,4 @@
     (apt . ("libcgal-dev" "libeigen3-dev" "libgmp-dev" "libmpfr-dev"))
     (brew . ("cgal" "eigen" "gmp" "mpfr"))
     (dnf . ("CGAL-devel" "eigen3-devel" "gmp-devel" "mpfr-devel"))
-    (pacman . ("cgal" "eigen" "gmp" "mpfr"))
-    (conda . ("cgal-cpp" "eigen"))))))
+    (pacman . ("cgal" "eigen" "gmp" "mpfr"))))))

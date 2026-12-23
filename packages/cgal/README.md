@@ -1,6 +1,18 @@
 # CGAL Exact Computational Geometry & 3D Solid Modeling (`packages/cgal`)
 
-LiTorch includes a native C++17 **CGAL 6.x** extension (`src/cgal_ext.cpp` → `build/liblitorch_cgal.so`) paired with an OOP & functional exact solid modeling library (`packages/cgal`). Whereas [`packages/opencsg`](opencsg.md) provides instant image-space CSG preview, **`packages/cgal`** computes **exact, watertight, sharp-edged Boundary-Representation (B-Rep) triangle meshes**—including 3D Minkowski sums, 3D convex hulls, exact mass/inertia properties, AABB-tree Signed Distance Fields (SDF), mesh processing, and seamless `csg->cgal` / `mesh.->csg` interoperability with OpenCSG.
+LiTorch includes a native C++17 **CGAL 6.x** extension (`src/cgal_ext.cpp` → `build/liblitorch_cgal.so`) paired with an OOP & functional exact solid modeling library (`packages/cgal`). Whereas [`packages/opencsg`](../opencsg/README.md) provides instant image-space CSG preview, **`packages/cgal`** computes **exact, watertight, sharp-edged Boundary-Representation (B-Rep) triangle meshes**—including 3D Minkowski sums, 3D convex hulls, exact mass/inertia properties, AABB-tree Signed Distance Fields (SDF), mesh processing, and seamless `csg->cgal` / `mesh.->csg` interoperability with OpenCSG.
+
+---
+
+## Installation
+
+```bash
+./lipip install cgal --sys-deps
+# Or install the entire litorch-cad bundle:
+./lipip install gh:ylecun/litorch-cad --sys-deps
+```
+
+**System Requirements:** CGAL 6.x + Eigen + Boost + GMP/MPFR.
 
 ---
 
@@ -112,7 +124,6 @@ make -j$(nproc) cgal           # or: make USE_XPU=1 cgal
   - `(csg->cgal solid [exact-nef?])` & `(m.->csg ['color ...] ['smooth? #f])` — lossless bridge with `packages/opencsg`.
   - `(cgal-show mesh-or-csg ['title ...] ['color ...] ['smooth? #f])` — quick non-blocking Qt 6 + OpenGL preview.
 
-<!-- doc-nav -->
 ---
 
-← Previous: [OpenCSG Solid Modeling](opencsg.md) · [Documentation Index](README.md) · Next: [MuJoCo Physics & Robotics](mujoco.md) →
+← Back to [litorch-cad README](../../README.md)

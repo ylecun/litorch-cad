@@ -4,6 +4,18 @@ LiTorch includes a native C++17 **OpenCSG 1.8.2** interface (`src/opencsg_ext.cp
 
 ---
 
+## Installation
+
+```bash
+./lipip install opencsg --sys-deps
+# Or install the entire litorch-cad bundle:
+./lipip install gh:ylecun/litorch-cad --sys-deps
+```
+
+**Dependencies:** `gui` · **System Requirements:** Qt 6 OpenGL Widgets & OpenGL headers.
+
+---
+
 ## 1. Installation & Building
 
 ```bash
@@ -135,7 +147,6 @@ Transforms accept one or more child solids (multiple children are implicitly uni
 ;; (caddr rc) -> normals [2, 3] float32 ([0, 0, +1])
 ```
 
-<!-- doc-nav -->
 ---
 
-← Previous: [3D Graphics (OpenGL 3.3)](gl3d.md) · [Documentation Index](README.md) · Next: [CGAL Exact B-Rep CAD](cgal.md) →
+← Back to [litorch-cad README](../../README.md)
